@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>SmartStay | Hostel Management</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js">
+    </script>
+    </head>
+
+<body>
+    <!-- SMARTSTAY LOGIN PAGE -->
+    <div id="loginPage" class="login-page">
+
+        <div class="login-card">
+
+            <div class="login-logo">
+                <span>🏠</span>
+                <h1>SmartStay</h1>
+                <p>Smart Hostel & PG Management</p>
+            </div>
+
+            <h2>Welcome Back!</h2>
+            <p class="login-subtitle">Login to your account</p>
+
+            <form id="loginForm">
+
+                <label for="loginUsername">Username</label>
+                <input
+                    type="text"
+                    id="loginUsername"
+                    placeholder="Enter your username"
+                    required
+                >
+
+                <label for="loginPassword">Password</label>
+
+                <div class="password-wrapper">
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                    <button type="button" id="togglePassword">
+                        Show
+                    </button>
+                </div>
+
+                <div class="remember-row">
+                    <label>
+                        <input type="checkbox" id="rememberMe">
+                        Remember me
+                    </label>
+                </div>
+
+                <button type="submit" class="login-btn">
+                    Login to SmartStay
+                </button>
+
+                <p id="loginMessage"></p>
+
+            </form>
+
+            <p class="login-footer">
+                © 2026 SmartStay. All rights reserved.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <span>🏠</span>
+                <h2>SmartStay</h2>
+            </div>
+
+            <p class="menu-title">MAIN MENU</p>
+
+            <nav>
+                <a href="#" class="active">📊 Dashboard</a>
+                <a href="#tenants">👥 Tenants</a>
+                <a href="#rooms">🛏️ Rooms</a>
+                <a href="#payments">💳 Payments</a>
+                <a href="#expenses">🧾 Expenses</a>
+                <a href="#maintenance">🔧 Maintenance</a>
+                <a href="#food">🍽️ Food Management</a>
+                <a href="#reports">📈 Reports</a>
+                <a href="#settings">⚙️ Settings</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+
+    <p>SmartStay v1.0</p>
+    <small>Smart Living, Simplified.</small>
+
+    <button id="logoutBtn" class="logout-btn">
+        🚪 Logout
+    </button>
+</div>
+    
+</aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <button id="mobileMenuBtn"
+                class="mobile-menu-btn"type="button">
+                      ☰
+                    </button>
+                    <h1>Dashboard</h1>
+                    <p>Welcome back, Admin! Here's your overview.</p>
+                </div>
+
+                <div class="admin-profile">
+                <button id="darkModeBtn"
+                class="dark-mode-btn" title="Toggle dark mode">
+                        🌙
+                    </button>
+                    <button id="notificationBtn" class="notification-btn">
+                         🔔
+                    <span id="notificationCount" class="notification-count">0</span>
+                    </button>
+                    <div class="avatar">A</div>
+                    <div>
+                        <strong>Administrator</strong>
+                        <small>Super Admin</small>
+                    </div>
+                </div>
+            </header>
+            <!-- SMARTSTAY NOTIFICATION PANEL -->
+        <div id="notificationPanel" class="notification-panel" hidden>
+
+        <div class="notification-panel-header">
+        <h3>Notifications</h3>
+        <button id="closeNotifications" type="button">✕</button>
+        </div>
+
+    <div id="notificationList">
+        <p class="no-notifications">Loading notifications...</p>
+    </div>
+
+    <div class="notification-panel-footer">
+        <button id="markAllRead" type="button">
+            Mark all as read
+        </button>
+    </div>
+
+</div>
+
+            <!-- Statistics -->
+            <section class="stats-grid dashboard-stats">
+
+                <div class="stat-card">
+                    <p>Total Rooms</p>
+                    <h2 id="dashTotalRooms">0</h2>
+                    <span>🏠 Property capacity</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Occupied Beds</p>
+                    <h2 id="dashOccupiedRooms">0</h2>
+                    <span>Currently occupied beds</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Available Beds</p>
+                    <h2 id="dashVacantRooms">0</h2>
+                    <span>Beds available for residents</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Monthly Revenue</p>
+                    <h2 id="dashMonthlyRevenue">₹4,80,000</h2>
+                    <span>💰 Current month</span>
+                </div>
+            </section>
+            <!-- SMARTSTAY QUICK ACTIONS -->
+<section class="quick-actions">
+    <h2>Quick Actions</h2>
+
+    <div class="quick-action-grid">
+
+        <button onclick="document.getElementById('addTenantBtn').click()">
+            <span>👤</span>
+            <strong>Add Tenant</strong>
+            <small>Register a new tenant</small>
+        </button>
+
+        <button onclick="document.getElementById('addRoomBtn').click()">
+            <span>🏠</span>
+            <strong>Add Room</strong>
+            <small>Add a new room</small>
+        </button>
+
+        <button onclick="document.getElementById('addPaymentBtn').click()">
+            <span>💳</span>
+            <strong>Record Payment</strong>
+            <small>Manage tenant payments</small>
+        </button>
+
+        <button onclick="document.getElementById('addExpenseBtn').click()">
+            <span>📊</span>
+            <strong>Add Expense</strong>
+            <small>Record a new expense</small>
+        </button>
+
+    </div>
+</section>
+<!-- SMARTSTAY - RECENT ACTIVITY -->
+<section class="recent-activity">
+    <div class="activity-header">
+        <h2>Recent Activity</h2>
+        <span>Latest updates</span>
+    </div>
+
+    <div id="recentActivityList">
+        <p class="no-activity">Loading recent activities...</p>
+    </div>
+</section>
+            <!-- Dashboard Content -->
+            <section class="dashboard-grid">
+
+                <div class="panel">
+                    <h3>Revenue Overview</h3>
+                    <p>Monthly income statistics</p>
+                    <canvas id="revenueChart"></canvas>
+                </div>
+
+                <div class="panel">
+                    <h3>Room Occupancy</h3>
+                    <p>Current room availability</p>
+                    <canvas id="occupancyChart"></canvas>
+                </div>
+
+            </section>
+            <!-- ROOM MANAGEMENT -->
+
+<section class="panel room-panel" id="rooms">
+
+    <div class="section-heading">
+        <div>
+            <h3>Room Management</h3>
+            <p>Manage rooms, beds and availability</p>
+        </div>
+
+        <button class="add-btn" id="addRoomBtn">
+            + Add Room
+        </button>
+    </div>
+
+    <div class="room-summary">
+
+        <div class="room-summary-card">
+            <span>Total Rooms</span>
+            <h2 id="totalRoomCount">4</h2>
+        </div>
+
+        <div class="room-summary-card">
+            <span>Occupied Beds</span>
+            <h2 id="occupiedBedCount">1</h2>
+        </div>
+
+        <div class="room-summary-card">
+            <span>Available Beds</span>
+            <h2 id="availableBedCount">11</h2>
+        </div>
+
+    </div>
+
+    <div class="table-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Room Number</th>
+                    <th>Room Type</th>
+                    <th>Capacity</th>
+                    <th>Occupied</th>
+                    <th>Vacant Beds</th>
+                    <th>Monthly Rent</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="roomTableBody">
+            </tbody>
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- ADD ROOM MODAL -->
+
+<div class="modal" id="roomModal">
+
+    <div class="modal-content">
+
+        <div class="section-heading">
+            <h3 id="roomModalTitle">Add New Room</h3>
+
+            <button class="close-btn" id="closeRoomModal">
+                ✕
+            </button>
+        </div>
+
+        <form id="roomForm">
+
+            <label>Room Number</label>
+            <input type="text" id="roomNumber" required>
+
+            <label>Room Type</label>
+            <select id="roomType" required>
+                <option value="">Select Room Type</option>
+                <option value="Single Sharing">Single Sharing</option>
+                <option value="Double Sharing">Double Sharing</option>
+                <option value="Triple Sharing">Triple Sharing</option>
+                <option value="Four Sharing">Four Sharing</option>
+            </select>
+
+            <label>Bed Capacity</label>
+            <input type="number" id="roomCapacity" min="1" max="10" required>
+
+            <label>Monthly Rent Per Bed (₹)</label>
+            <input type="number" id="roomRent" min="1" required>
+
+            <button type="submit" class="add-btn">
+                Save Room
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+<!-- TENANT MANAGEMENT -->
+
+<section class="panel tenant-panel" id="tenants">
+
+    <div class="section-heading">
+        <div>
+            <h3>Tenant Management</h3>
+            <p>Manage your hostel residents</p>
+        </div>
+
+        <button class="add-btn" id="addTenantBtn">
+            + Add Tenant
+        </button>
+    </div>
+
+    <div class="tenant-tools">
+        <input
+            type="text"
+            id="searchTenant"
+            placeholder="Search tenant by name or room..."
+        >
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Tenant Name</th>
+                    <th>Phone</th>
+                    <th>Room</th>
+                    <th>Monthly Rent</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="tenantTableBody">
+                <tr>
+                    <td>Rahul Sharma</td>
+                    <td>9876543210</td>
+                    <td>101</td>
+                    <td>₹5,000</td>
+                    <td>Sample tenant</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+<!-- ADD TENANT MODAL -->
+
+<div class="modal" id="tenantModal">
+
+    <div class="modal-content">
+
+        <div class="section-heading">
+            <h3 id="modalTitle">Add New Tenant</h3>
+            <button class="close-btn" id="closeModal">✕</button>
+        </div>
+
+        <form id="tenantForm">
+
+            <label>Tenant Name</label>
+            <input type="text" id="tenantName" required>
+
+            <label>Phone Number</label>
+            <input
+                type="tel"
+                id="tenantPhone"
+                pattern="[0-9]{10}"
+                maxlength="10"
+                required
+            >
+
+            <label>Room Number</label>
+            <input type="text" id="tenantRoom" required>
+
+            <label>Monthly Rent (₹)</label>
+            <input type="number" id="tenantRent" min="1" required>
+
+            <button type="submit" class="add-btn">
+                Save Tenant
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+            <!-- PAYMENT MANAGEMENT -->
+
+<section class="panel payment-panel" id="payments">
+
+    <div class="section-heading">
+        <div>
+            <h3>Payment Management</h3>
+            <p>Track rent collections and payment history</p>
+        </div>
+
+        <button class="add-btn" id="addPaymentBtn">
+            + Record Payment
+        </button>
+    </div>
+
+    <div class="room-summary">
+
+        <div class="room-summary-card">
+            <span>Total Collected</span>
+            <h2 id="totalCollected">₹0</h2>
+        </div>
+
+        <div class="room-summary-card">
+            <span>Pending Amount</span>
+            <h2 id="totalPending">₹0</h2>
+        </div>
+
+        <div class="room-summary-card">
+            <span>Total Transactions</span>
+            <h2 id="totalTransactions">0</h2>
+        </div>
+
+    </div>
+
+    <div class="payment-filters">
+        <input
+            type="text"
+            id="searchPayment"
+            placeholder="Search tenant..."
+        >
+
+        <select id="paymentStatusFilter">
+            <option value="All">All Payments</option>
+            <option value="Paid">Paid</option>
+            <option value="Pending">Pending</option>
+        </select>
+    </div>
+
+    <div class="table-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Tenant</th>
+                    <th>Room</th>
+                    <th>Month</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody id="paymentTableBody"></tbody>
+        </table>
+
+    </div>
+
+</section>
+
+<!-- PAYMENT MODAL -->
+
+<div class="modal" id="paymentModal">
+
+    <div class="modal-content">
+
+        <div class="section-heading">
+            <h3>Record Payment</h3>
+
+            <button class="close-btn" id="closePaymentModal">
+                ✕
+            </button>
+        </div>
+
+        <form id="paymentForm">
+
+            <label>Select Tenant</label>
+            <select id="paymentTenant" required>
+                <option value="">Select Tenant</option>
+            </select>
+
+            <label>Payment Month</label>
+            <input type="month" id="paymentMonth" required>
+
+            <label>Amount (₹)</label>
+            <input type="number" id="paymentAmount" min="1" required>
+
+            <label>Payment Status</label>
+            <select id="paymentStatus" required>
+                <option value="Paid">Paid</option>
+                <option value="Pending">Pending</option>
+            </select>
+
+            <button type="submit" class="add-btn">
+                Save Payment
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+        </main>
+
+    </div>
+    <!-- MAINTENANCE MANAGEMENT -->
+
+<section id="maintenance" class="payment-panel">
+
+    <div class="section-header">
+        <h2>Maintenance Management</h2>
+        <button id="addMaintenanceBtn" class="primary-btn">
+            + Report Issue
+        </button>
+    </div>
+
+    <div class="stats-container">
+
+        <div class="stat-card">
+            <h3>Total Complaints</h3>
+            <h2 id="totalComplaints">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Pending</h3>
+            <h2 id="pendingComplaints">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Completed</h3>
+            <h2 id="completedComplaints">0</h2>
+        </div>
+
+    </div>
+
+    <div class="payment-filters">
+        <input
+            type="text"
+            id="searchMaintenance"
+            placeholder="Search by room or issue..."
+        >
+
+        <select id="maintenanceStatusFilter">
+            <option value="All">All Status</option>
+            <option value="Pending">Pending</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+        </select>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Room</th>
+                    <th>Issue</th>
+                    <th>Description</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="maintenanceTableBody">
+                <tr>
+                    <td colspan="6">No complaints found.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+<!-- MAINTENANCE MODAL -->
+
+<div id="maintenanceModal" class="modal">
+
+    <div class="modal-content">
+
+        <button type="button" id="closeMaintenanceModal" class="close-btn">×</button>
+
+        <h2>Report Maintenance Issue</h2>
+
+        <form id="maintenanceForm">
+
+            <input
+                type="text"
+                id="maintenanceRoom"
+                placeholder="Room Number (e.g. 101)"
+                required
+            >
+
+            <select id="maintenanceIssue" required>
+                <option value="">Select Issue</option>
+                <option value="Electrical">Electrical</option>
+                <option value="Plumbing">Plumbing</option>
+                <option value="Furniture">Furniture</option>
+                <option value="Cleaning">Cleaning</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <textarea
+                id="maintenanceDescription"
+                placeholder="Describe the issue..."
+                required
+            ></textarea>
+
+            <button type="submit" class="primary-btn">
+                Submit Complaint
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+<!-- EXPENSE MANAGEMENT -->
+
+<section id="expenses" class="payment-panel">
+
+    <div class="section-header">
+        <h2>Expense Management</h2>
+        <button id="addExpenseBtn" 
+        class="primary-btn">
+            + Add Expense
+        </button>
+    </div>
+
+    <div class="stats-container">
+
+        <div class="stat-card">
+            <h3>Total Expenses</h3>
+            <h2 id="totalExpenses">₹0</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>This Month</h3>
+            <h2 id="monthlyExpenses">₹0</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Records</h3>
+            <h2 id="expenseCount">0</h2>
+        </div>
+
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Expense Name</th>
+                    <th>Category</th>
+                    <th>Amount</th>
+                    <th>Date</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+
+            <tbody id="expenseTableBody">
+                <tr>
+                    <td colspan="5">No expenses recorded.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+<!-- ADD EXPENSE MODAL -->
+
+<div id="expenseModal" class="modal">
+
+    <div class="modal-content">
+
+        <span id="closeExpenseModal" class="close-btn">&times;</span>
+
+        <h2>Add New Expense</h2>
+
+        <form id="expenseForm">
+
+            <input
+                type="text"
+                id="expenseName"
+                placeholder="Expense Name"
+                required
+            >
+            <select id="expenseCategory" required>
+                <option value="">Select Category</option>
+                <option value="Electricity">Electricity</option>
+                <option value="Water">Water</option>
+                <option value="Food">Food</option>
+                <option value="Maintenance">Maintenance</option>
+                <option value="Salary">Salary</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <input
+                type="number"
+                id="expenseAmount"
+                placeholder="Amount (₹)"
+                min="1"
+                required
+            >
+
+            <input
+                type="date"
+                id="expenseDate"
+                required
+            >
+
+            <input
+                type="text"
+                id="expenseDescription"
+                placeholder="Description"
+            >
+
+            <button type="submit" class="primary-btn">
+                Save Expense
+            </button>
+
+        </form>
+
+    </div>
+</div>
+<!-- Food Management -->
+<section id="food" class="payment-panel">
+
+    <div class="section-header">
+        <h2>Food Management</h2>
+        <button id="addFoodBtn" class="primary-btn">
+            + Add Food Item
+        </button>
+    </div>
+
+    <div class="stats-container">
+        <div class="stat-card">
+            <h3>Total Food Items</h3>
+            <h2 id="totalFoodItems">0</h2>
+        </div>
+    </div>
+
+    <div class="payment-filters">
+        <input type="text" id="searchFood"
+        placeholder="Search food items...">
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Food Name</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="foodTableBody">
+                <tr><td colspan="4">No food items found.</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+<!-- Food Modal -->
+<div id="foodModal" class="modal">
+    <div class="modal-content">
+        <button type="button" id="closeFoodModal"
+        class="close-btn">×</button>
+
+        <h2>Add Food Item</h2>
+
+        <form id="foodForm">
+            <input type="text" id="foodName"
+            placeholder="Food Name" required>
+
+            <select id="foodCategory" required>
+                <option value="">Select Category</option>
+                <option value="Breakfast">Breakfast</option>
+                <option value="Lunch">Lunch</option>
+                <option value="Dinner">Dinner</option>
+                <option value="Snacks">Snacks</option>
+            </select>
+
+            <input type="number" id="foodPrice"
+            placeholder="Price" min="1" required>
+
+            <button type="submit" class="primary-btn">
+                Save Food Item
+            </button>
+        </form>
+    </div>
+</div>
+<!-- REPORTS MANAGEMENT -->
+<section id="reports" class="payment-panel">
+
+    <div class="section-header">
+
+        <h2>Reports Management</h2>
+
+        <div class="report-actions">
+
+            <button id="refreshReportsBtn"
+                class="primary-btn" type="button">
+                🔄 Refresh Reports
+            </button>
+
+            <button id="backupDataBtn"
+                class="backup-btn" type="button">
+                📥 Download Data Backup
+            </button>
+            <button id="restoreDataBtn"
+                class="restore-btn" type="button">
+                📤 Restore Data Backup
+           </button>
+
+            <input type="file"
+                id="restoreFileInput"
+                accept=".json,application/json"
+                hidden>
+        </div>
+    </div>
+
+    <!-- REPORT SUMMARY CARDS -->
+    <div class="reports-grid">
+
+        <div class="stat-card">
+            <h3>Total Tenants</h3>
+            <h2 id="reportTenants">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Rooms</h3>
+            <h2 id="reportRooms">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Payments</h3>
+            <h2 id="reportPayments">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Expenses</h3>
+            <h2 id="reportExpenses">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Maintenance Issues</h3>
+            <h2 id="reportMaintenance">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Food Items</h3>
+            <h2 id="reportFood">0</h2>
+        </div>
+
+    </div>
+
+</section>
+<!-- END REPORTS MANAGEMENT -->
+<!-- SETTINGS MANAGEMENT -->
+<section id="settings" class="payment-panel">
+
+    <div class="section-header">
+        <h2>Settings Management</h2>
+    </div>
+
+    <div class="modal-content" style="max-width: 600px; margin: 20px 0;">
+
+        <h3>Hostel Information</h3>
+
+        <form id="settingsForm">
+
+            <label>Hostel Name</label>
+            <input type="text" id="hostelName"
+                placeholder="Enter Hostel Name" required>
+
+            <label>Contact Number</label>
+            <input type="tel" id="hostelContact"
+                placeholder="Enter Contact Number" required>
+
+            <label>Hostel Address</label>
+            <textarea id="hostelAddress"
+                placeholder="Enter Hostel Address" required></textarea>
+
+            <label>Currency</label>
+            <select id="hostelCurrency">
+                <option value="INR">Indian Rupee (₹)</option>
+                <option value="USD">US Dollar ($)</option>
+            </select>
+
+            <button type="submit" class="primary-btn">
+                Save Settings
+            </button>
+
+        </form>
+
+        <p id="settingsMessage"></p>
+
+    </div>
+
+</section>
+<script src="script.js"></script>
+</body>
+</html>
