@@ -37,10 +37,11 @@ Chart.js| Dashboard charts
 Local Storage| Browser-based data storage
 GitHub Pages| Website deployment
 
-📸 Project Screenshots
+## 📸 Project Screenshots
 
-Screenshots will be added here.
+### SmartStay Dashboard
 
+![SmartStay Dashboard](dashboard.png)
 🌐 Live Demo
 
 Try SmartStay here:
